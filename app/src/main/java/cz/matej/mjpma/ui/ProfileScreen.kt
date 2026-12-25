@@ -33,6 +33,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import cz.matej.mjpma.data.TestData
 import cz.matej.mjpma.data.TestData.ME
 import cz.matej.mjpma.data.TulderDao
 import cz.matej.mjpma.data.User
@@ -97,7 +98,13 @@ fun ProfileScreen(dao: TulderDao, isNew: Boolean, onSaved: () -> Unit, onDeleted
             }
             val user = User(ME, name, ageNumber, faculty, bio, photo)
             scope.launch {
-                if (isNew) dao.insertUser(user) else dao.updateUser(user)
+                if (isNew) {
+                    dao.insertUser(user)
+                    // Nový profil dostane připravené lajky a chaty od testovacích uživatelů
+                    TestData.insertLikesAndChats(dao)
+                } else {
+                    dao.updateUser(user)
+                }
                 Toast.makeText(context, "Profil uložen", Toast.LENGTH_SHORT).show()
                 onSaved()
             }

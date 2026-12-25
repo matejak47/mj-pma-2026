@@ -18,7 +18,8 @@ import coil3.compose.AsyncImage
 import cz.matej.mjpma.ui.theme.Accent
 import cz.matej.mjpma.ui.theme.Brand
 
-// Kulatá profilová fotka. Když uživatel fotku nemá, zobrazí se první písmeno jména.
+// Kulatá profilová fotka. Pod fotkou je vždy první písmeno jména –
+// když fotka chybí (nebo není internet), je vidět aspoň písmeno.
 @Composable
 fun Avatar(name: String, photo: String?, size: Dp) {
     Box(
@@ -28,9 +29,8 @@ fun Avatar(name: String, photo: String?, size: Dp) {
             .background(Brush.linearGradient(listOf(Brand, Accent))),
         contentAlignment = Alignment.Center
     ) {
-        if (photo == null) {
-            Text(name.take(1), fontSize = (size.value / 2.5).sp, fontWeight = FontWeight.Bold)
-        } else {
+        Text(name.take(1), fontSize = (size.value / 2.5).sp, fontWeight = FontWeight.Bold)
+        if (photo != null) {
             // AsyncImage (knihovna Coil) stáhne obrázek z internetu / načte z galerie na pozadí
             AsyncImage(
                 model = photo,

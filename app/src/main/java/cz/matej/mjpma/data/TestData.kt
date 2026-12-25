@@ -22,20 +22,39 @@ object TestData {
         User(10, "Eliška", 20, "FM", "Mechatronika a sci-fi knížky 🚀", avatar("Eliška"))
     )
 
-    // Tito uživatelé mi už dali like → když jim ho při procházení vrátím, vznikne match.
-    // Navíc jsem si s Jakubem (3) už lajkli oba → jeden match je hotový hned od začátku.
-    val likes = listOf(
-        Like(2, ME, true),
-        Like(4, ME, true),
-        Like(6, ME, true),
-        Like(8, ME, true),
-        Like(3, ME, true),
-        Like(ME, 3, true)
-    )
+    // Hotové matche (like oběma směry) – mají i rozepsaný chat.
+    private val matchedIds = listOf(3, 5, 7, 10)
 
-    // Pár zpráv, aby chat s Jakubem nebyl prázdný.
+    // Tito mi dali like, ale já jim ještě ne → match vznikne, až jim při procházení dám ❤️.
+    // (Petr = 9 mi like nedal → u něj match nevznikne.)
+    private val likesMeIds = listOf(2, 4, 6, 8)
+
+    val likes =
+        matchedIds.flatMap { listOf(Like(it, ME, true), Like(ME, it, true)) } +
+        likesMeIds.map { Like(it, ME, true) }
+
+    // Připravené konverzace s matchi. sentAt = pořadí zpráv.
     val messages = listOf(
         Message(fromUserId = 3, toUserId = ME, text = "Ahoj, taky jezdíš na kole?", sentAt = 1),
-        Message(fromUserId = ME, toUserId = 3, text = "Jasně, hlavně na Ještěd 😄", sentAt = 2)
+        Message(fromUserId = ME, toUserId = 3, text = "Jasně, hlavně na Ještěd 😄", sentAt = 2),
+        Message(fromUserId = 3, toUserId = ME, text = "Super, nechceš v sobotu vyrazit?", sentAt = 3),
+
+        Message(fromUserId = 5, toUserId = ME, text = "Čau! Hraješ deskovky?", sentAt = 4),
+        Message(fromUserId = ME, toUserId = 5, text = "Jo, Catan a Carcassonne 🎲", sentAt = 5),
+        Message(fromUserId = 5, toUserId = ME, text = "Ve čtvrtek je deskovkový večer na kolejích, přijď!", sentAt = 6),
+
+        Message(fromUserId = ME, toUserId = 7, text = "Ahoj Lukáši, hraješ basket za školu?", sentAt = 7),
+        Message(fromUserId = 7, toUserId = ME, text = "Jo, trénujeme v hale na Harcově 🏀", sentAt = 8),
+
+        Message(fromUserId = 10, toUserId = ME, text = "Ahoj, taky jsi z FM? 🙂", sentAt = 9),
+        Message(fromUserId = ME, toUserId = 10, text = "Jo, informatika. Ty mechatronika?", sentAt = 10),
+        Message(fromUserId = 10, toUserId = ME, text = "Přesně! Nezajdeme na kafe do menzy?", sentAt = 11)
     )
+
+    // Vloží testovací lajky a zprávy pro přihlášeného uživatele.
+    // Volá se při prvním spuštění a po registraci nového profilu.
+    suspend fun insertLikesAndChats(dao: TulderDao) {
+        likes.forEach { dao.insertLike(it) }
+        messages.forEach { dao.insertMessage(it) }
+    }
 }

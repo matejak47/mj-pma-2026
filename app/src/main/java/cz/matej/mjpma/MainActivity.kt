@@ -43,8 +43,7 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch {
             if (dao.countUsers() == 0) {
                 dao.insertUsers(TestData.users)
-                TestData.likes.forEach { dao.insertLike(it) }
-                TestData.messages.forEach { dao.insertMessage(it) }
+                TestData.insertLikesAndChats(dao)
             }
         }
 
