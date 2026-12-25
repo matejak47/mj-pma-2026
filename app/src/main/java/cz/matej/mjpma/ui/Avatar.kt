@@ -8,22 +8,36 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
 import cz.matej.mjpma.ui.theme.Accent
 import cz.matej.mjpma.ui.theme.Brand
 
-// Kolečko s počátečním písmenem jména – náhrada za profilovou fotku.
+// Kulatá profilová fotka. Když uživatel fotku nemá, zobrazí se první písmeno jména.
 @Composable
-fun Avatar(name: String, size: Dp) {
+fun Avatar(name: String, photo: String?, size: Dp) {
     Box(
         modifier = Modifier
             .size(size)
-            .background(Brush.linearGradient(listOf(Brand, Accent)), CircleShape),
+            .clip(CircleShape)
+            .background(Brush.linearGradient(listOf(Brand, Accent))),
         contentAlignment = Alignment.Center
     ) {
-        Text(name.first().toString(), fontSize = (size.value / 2.5).sp, fontWeight = FontWeight.Bold)
+        if (photo == null) {
+            Text(name.take(1), fontSize = (size.value / 2.5).sp, fontWeight = FontWeight.Bold)
+        } else {
+            // AsyncImage (knihovna Coil) stáhne obrázek z internetu / načte z galerie na pozadí
+            AsyncImage(
+                model = photo,
+                contentDescription = name,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.size(size)
+            )
+        }
     }
 }

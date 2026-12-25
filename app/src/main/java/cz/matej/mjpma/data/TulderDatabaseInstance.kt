@@ -17,7 +17,10 @@ object TulderDatabaseInstance {
                 context.applicationContext,
                 TulderDatabase::class.java,
                 "tulder_database"
-            ).build()
+            )
+                // Při změně verze databáze se stará smaže a vytvoří znovu (testovací data se vloží znovu)
+                .fallbackToDestructiveMigration(dropAllTables = true)
+                .build()
             INSTANCE = instance
             instance
         }

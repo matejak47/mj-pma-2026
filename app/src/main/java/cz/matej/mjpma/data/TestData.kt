@@ -6,17 +6,20 @@ object TestData {
     // ID přihlášeného uživatele – login je jen tlačítko, vždy jsme přihlášeni jako uživatel 1.
     const val ME = 1
 
+    // Kreslený avatar z DiceBear – podle jména (seed) se vygeneruje vždy stejný obrázek.
+    private fun avatar(name: String) = "https://api.dicebear.com/9.x/adventurer/png?seed=$name"
+
     val users = listOf(
         User(1, "Matěj", 23, "FM", "Já – přihlášený testovací uživatel."),
-        User(2, "Tereza", 21, "EF", "Ráda cestuju a piju dobrou kávu ☕"),
-        User(3, "Jakub", 22, "FS", "Strojař, víkendy na kole po Jizerkách 🚴"),
-        User(4, "Klára", 20, "FUA", "Architektura, kreslení a fotky 📷"),
-        User(5, "Ondřej", 24, "FM", "Programátor, hraju deskovky 🎲"),
-        User(6, "Natálie", 22, "FP", "Budoucí učitelka, miluju psy 🐶"),
-        User(7, "Lukáš", 23, "FT", "Textilák a basketbalista 🏀"),
-        User(8, "Anna", 21, "FZS", "Zdravotnictví, běhání a jóga 🧘"),
-        User(9, "Petr", 25, "EF", "Ekonom, hledám parťáka na lezení 🧗"),
-        User(10, "Eliška", 20, "FM", "Mechatronika a sci-fi knížky 🚀")
+        User(2, "Tereza", 21, "EF", "Ráda cestuju a piju dobrou kávu ☕", avatar("Tereza")),
+        User(3, "Jakub", 22, "FS", "Strojař, víkendy na kole po Jizerkách 🚴", avatar("Jakub")),
+        User(4, "Klára", 20, "FUA", "Architektura, kreslení a fotky 📷", avatar("Klára")),
+        User(5, "Ondřej", 24, "FM", "Programátor, hraju deskovky 🎲", avatar("Ondřej")),
+        User(6, "Natálie", 22, "FP", "Budoucí učitelka, miluju psy 🐶", avatar("Natálie")),
+        User(7, "Lukáš", 23, "FT", "Textilák a basketbalista 🏀", avatar("Lukáš")),
+        User(8, "Anna", 21, "FZS", "Zdravotnictví, běhání a jóga 🧘", avatar("Anna")),
+        User(9, "Petr", 25, "EF", "Ekonom, hledám parťáka na lezení 🧗", avatar("Petr")),
+        User(10, "Eliška", 20, "FM", "Mechatronika a sci-fi knížky 🚀", avatar("Eliška"))
     )
 
     // Tito uživatelé mi už dali like → když jim ho při procházení vrátím, vznikne match.

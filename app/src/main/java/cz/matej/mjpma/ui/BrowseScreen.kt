@@ -73,7 +73,7 @@ fun BrowseScreen(dao: TulderDao) {
                 .padding(32.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Avatar(user.name, 140.dp)
+            Avatar(user.name, user.photo, 160.dp)
             Spacer(Modifier.height(16.dp))
             Text("${user.name}, ${user.age}", fontSize = 28.sp, fontWeight = FontWeight.Bold)
             Text("Fakulta: ${user.faculty}", color = InkMuted)

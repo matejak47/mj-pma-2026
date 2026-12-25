@@ -15,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.lifecycleScope
@@ -25,6 +26,7 @@ import cz.matej.mjpma.ui.BrowseScreen
 import cz.matej.mjpma.ui.ChatScreen
 import cz.matej.mjpma.ui.LoginScreen
 import cz.matej.mjpma.ui.MatchesScreen
+import cz.matej.mjpma.ui.ProfileScreen
 import cz.matej.mjpma.ui.theme.MJPMA2026Theme
 import kotlinx.coroutines.launch
 
@@ -49,9 +51,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             MJPMA2026Theme {
                 // Navigace: aktuální obrazovka je uložená v proměnné
-                // "login" | "browse" | "matches" | "chat"
+                // "login" | "register" | "browse" | "matches" | "profile" | "chat"
                 var screen by remember { mutableStateOf("login") }
                 var chatWith by remember { mutableStateOf<User?>(null) }
+                val scope = rememberCoroutineScope()
 
                 // Systémové tlačítko zpět z chatu vrátí na seznam matchů
                 BackHandler(enabled = screen == "chat") { screen = "matches" }
@@ -59,7 +62,7 @@ class MainActivity : ComponentActivity() {
                 Scaffold(
                     bottomBar = {
                         // Spodní lišta jen na hlavních obrazovkách
-                        if (screen == "browse" || screen == "matches") {
+                        if (screen == "browse" || screen == "matches" || screen == "profile") {
                             NavigationBar {
                                 NavigationBarItem(
                                     selected = screen == "browse",
@@ -73,13 +76,28 @@ class MainActivity : ComponentActivity() {
                                     icon = { Text("💬") },
                                     label = { Text("Matche") }
                                 )
+                                NavigationBarItem(
+                                    selected = screen == "profile",
+                                    onClick = { screen = "profile" },
+                                    icon = { Text("👤") },
+                                    label = { Text("Profil") }
+                                )
                             }
                         }
                     }
                 ) { innerPadding ->
                     Box(Modifier.fillMaxSize().padding(innerPadding)) {
                         when (screen) {
-                            "login" -> LoginScreen(onLogin = { screen = "browse" })
+                            // Po přihlášení: když můj profil v DB neexistuje (zrušený účet) → registrace
+                            "login" -> LoginScreen(onLogin = {
+                                scope.launch {
+                                    screen = if (dao.getUser(TestData.ME) == null) "register" else "browse"
+                                }
+                            })
+                            "register" -> ProfileScreen(dao, isNew = true,
+                                onSaved = { screen = "browse" }, onDeleted = {})
+                            "profile" -> ProfileScreen(dao, isNew = false,
+                                onSaved = {}, onDeleted = { screen = "login" })
                             "browse" -> BrowseScreen(dao)
                             "matches" -> MatchesScreen(dao, onOpenChat = { user ->
                                 chatWith = user

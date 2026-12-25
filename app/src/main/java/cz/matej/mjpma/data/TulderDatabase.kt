@@ -7,7 +7,7 @@ import androidx.room3.RoomDatabase
 // Je abstraktní, konkrétní implementaci vygeneruje Room při kompilaci.
 @Database(
     entities = [User::class, Like::class, Message::class],
-    version = 1,
+    version = 2,  // verze 2 = přidán sloupec photo
     exportSchema = false
 )
 abstract class TulderDatabase : RoomDatabase() {

@@ -33,7 +33,7 @@ import cz.matej.mjpma.ui.theme.InkMuted
 fun MatchesScreen(dao: TulderDao, onOpenChat: (User) -> Unit) {
     val matches by dao.getMatches(ME).collectAsState(initial = emptyList())
 
-    Column(Modifier.fillMaxSize().padding(16.dp)) {
+    Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Matche", fontSize = 28.sp, fontWeight = FontWeight.Bold)
 
         if (matches.isEmpty()) {
@@ -51,7 +51,7 @@ fun MatchesScreen(dao: TulderDao, onOpenChat: (User) -> Unit) {
                         .padding(12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Avatar(user.name, 48.dp)
+                    Avatar(user.name, user.photo, 48.dp)
                     Spacer(Modifier.width(12.dp))
                     Column {
                         Text(user.name, fontWeight = FontWeight.Bold)

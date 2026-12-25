@@ -50,7 +50,7 @@ fun ChatScreen(dao: TulderDao, other: User, onBack: () -> Unit) {
         // Hlavička: zpět + jméno
         Row(verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = onBack) { Text("← Zpět") }
-            Avatar(other.name, 40.dp)
+            Avatar(other.name, other.photo, 40.dp)
             Spacer(Modifier.width(12.dp))
             Text(other.name, fontSize = 22.sp, fontWeight = FontWeight.Bold)
         }
